@@ -1,0 +1,487 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0e0c;--bg2:#181612;--bg3:#211f1a;--bg4:#2a2822;
+  --border:#302d25;--text:#f0eadb;--muted:#7a7060;--dim:#48453d;
+  --gold:#e8c547;--teal:#5dc9a3;--rose:#c97fa6;--red:#e8755a;
+  --r:10px;--r-sm:7px;--sidebar:220px;
+  --ff:'Georgia',serif;--fb:'system-ui',sans-serif;
+}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);display:flex;min-height:600px;font-size:14px;line-height:1.5}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+aside{width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:600px;overflow:hidden}
+.brand{display:flex;align-items:center;gap:9px;padding:20px 18px 16px;border-bottom:1px solid var(--border)}
+.brand-glyph{font-size:18px;color:var(--gold)}
+.brand-name{font-family:var(--ff);font-size:17px;font-weight:700;letter-spacing:.02em}
+nav{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:3px;overflow-y:auto}
+.ni{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:none;border:none;border-radius:var(--r-sm);color:var(--muted);font-family:var(--fb);font-size:13px;font-weight:500;cursor:pointer;text-align:left;transition:.15s}
+.ni:hover{background:var(--bg3);color:var(--text)}
+.ni.on{background:var(--gold);color:#0f0e0c;font-weight:600}
+.ni-ic{width:16px;text-align:center;font-size:14px;flex-shrink:0}
+.sf{padding:14px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--dim)}
+
+main{flex:1;overflow-y:auto;padding:28px 32px;max-height:600px}
+.view{display:none}.view.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.view.on{animation:fi .25s ease}
+
+.ph{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+.pe{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:3px;font-weight:600}
+.pt{font-family:var(--ff);font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.02em}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px 16px;position:relative;overflow:hidden;transition:.15s}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent,var(--gold))}
+.sc:hover{transform:translateY(-2px)}
+.sl{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:8px;font-weight:600}
+.sv{font-family:var(--ff);font-size:34px;font-weight:900;line-height:1;color:var(--accent,var(--gold));margin-bottom:4px}
+.ss{font-size:11px;color:var(--dim)}
+
+.dg{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.dc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.ct{font-family:var(--ff);font-size:16px;font-weight:700;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+
+.ai{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.ai:last-child{border-bottom:none}
+.ad{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.ad.r{background:var(--teal)}.ad.o{background:var(--red)}
+.at{flex:1}.atm{font-size:11px;color:var(--dim)}
+
+.gb{display:flex;flex-direction:column;gap:11px}
+.gr{display:flex;flex-direction:column;gap:5px}
+.gi{display:flex;justify-content:space-between;font-size:12px}
+.gn{color:var(--muted)}.gc{font-weight:600}
+.gt{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.gf{height:100%;border-radius:3px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+
+.tb{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.si{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-family:var(--fb);font-size:13px;padding:8px 12px;transition:.15s;outline:none}
+.si:focus{border-color:var(--gold)}.si.fl{flex:1;min-width:160px}
+.si option{background:var(--bg2)}
+
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg3);padding:11px 14px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;white-space:nowrap}
+td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:middle}
+tr:hover td{background:var(--bg2)}
+.bdg{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.ba{background:rgba(93,201,163,.15);color:var(--teal)}.bb{background:rgba(201,127,166,.15);color:var(--rose)}.bo{background:rgba(232,117,90,.15);color:var(--red)}
+.ab{display:flex;gap:6px}
+.bi{width:27px;height:27px;border:1px solid var(--border);background:var(--bg3);border-radius:5px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:.15s}
+.bi:hover{border-color:var(--gold);color:var(--gold)}.bi.dx:hover{border-color:var(--red);color:var(--red)}
+
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.mc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:.15s;position:relative}
+.mc:hover{border-color:var(--gold);transform:translateY(-2px)}
+.mav{width:44px;height:44px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:18px;font-weight:700;color:var(--gold);margin-bottom:14px;border:2px solid var(--border)}
+.mn{font-weight:600;font-size:14px;margin-bottom:3px}.me{font-size:12px;color:var(--muted);margin-bottom:9px}
+.mm{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:2px 7px;border-radius:4px;background:var(--bg3);color:var(--muted);font-weight:600}
+.mact{position:absolute;top:12px;right:12px;display:flex;gap:5px;opacity:0;transition:.15s}
+.mc:hover .mact{opacity:1}
+
+.bp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bpn{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.bpt{font-family:var(--ff);font-size:17px;font-weight:700;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fg label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.fc{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-family:var(--fb);font-size:13px;padding:9px 12px;width:100%;transition:.15s;outline:none}
+.fc:focus{border-color:var(--gold)}.fc option{background:var(--bg2)}
+
+.bp1{background:var(--gold);color:#0f0e0c;border:none;border-radius:var(--r-sm);padding:10px 18px;font-family:var(--fb);font-size:13px;font-weight:600;cursor:pointer;transition:.15s;width:100%}
+.bp1:hover{opacity:.85}
+.bp2{background:var(--teal);color:#0f0e0c;border:none;border-radius:var(--r-sm);padding:10px 18px;font-family:var(--fb);font-size:13px;font-weight:600;cursor:pointer;transition:.15s;width:100%}
+.bp2:hover{opacity:.85}
+.bgh{background:none;color:var(--muted);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 18px;font-family:var(--fb);font-size:13px;cursor:pointer;transition:.15s}
+.bgh:hover{color:var(--text);border-color:var(--muted)}
+
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(3px);z-index:999;display:none;align-items:center;justify-content:center;padding:20px}
+.mo.on{display:flex}
+.md{background:var(--bg2);border:1px solid var(--border);border-radius:14px;width:100%;max-width:500px;max-height:80vh;overflow-y:auto;animation:fi .2s ease}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 0}
+.mh h2{font-family:var(--ff);font-size:19px;font-weight:700}
+.mx{background:var(--bg3);border:1px solid var(--border);border-radius:5px;color:var(--muted);width:28px;height:28px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:.15s}
+.mx:hover{color:var(--text)}
+.mb{padding:20px 24px}.mf{padding:0 24px 20px;display:flex;justify-content:flex-end;gap:8px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.tst{position:fixed;bottom:20px;right:20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 18px;font-size:13px;font-weight:500;z-index:1099;transform:translateY(80px);opacity:0;transition:.3s;border-left:3px solid var(--gold);max-width:280px;pointer-events:none}
+.tst.on{transform:translateY(0);opacity:1}
+.tst.err{border-left-color:var(--red)}.tst.ok{border-left-color:var(--teal)}
+
+.es{text-align:center;padding:40px;color:var(--dim);font-size:13px}
+.tag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:2px 7px;border-radius:4px;background:var(--bg3);color:var(--muted)}
+</style>
+
+<h2 class="sr-only">Bibliotheca Library Management System</h2>
+
+<aside>
+  <div class="brand">
+    <span class="brand-glyph">◈</span>
+    <span class="brand-name">Bibliotheca</span>
+  </div>
+  <nav>
+    <button class="ni on" data-v="dash"><span class="ni-ic">⬡</span> Dashboard</button>
+    <button class="ni" data-v="books"><span class="ni-ic">◧</span> Books</button>
+    <button class="ni" data-v="members"><span class="ni-ic">◑</span> Members</button>
+    <button class="ni" data-v="borrow"><span class="ni-ic">◐</span> Borrow / Return</button>
+    <button class="ni" data-v="overdue"><span class="ni-ic">◉</span> Overdue</button>
+  </nav>
+  <div class="sf">📚 Library System v1.0</div>
+</aside>
+
+<main>
+
+<section class="view on" id="v-dash">
+  <div class="ph"><div><p class="pe">Overview</p><h1 class="pt">Dashboard</h1></div><div id="hdate" style="font-size:11px;color:var(--muted);text-align:right"></div></div>
+  <div class="stats">
+    <div class="sc" style="--accent:var(--gold)"><div class="sl">Total Books</div><div class="sv" id="s1">0</div><div class="ss">in catalog</div></div>
+    <div class="sc" style="--accent:var(--teal)"><div class="sl">Members</div><div class="sv" id="s2">0</div><div class="ss">registered</div></div>
+    <div class="sc" style="--accent:var(--rose)"><div class="sl">Borrowed</div><div class="sv" id="s3">0</div><div class="ss">currently out</div></div>
+    <div class="sc" style="--accent:var(--red)"><div class="sl">Overdue</div><div class="sv" id="s4">0</div><div class="ss">need return</div></div>
+  </div>
+  <div class="dg">
+    <div class="dc"><div class="ct">Recent Activity</div><div id="act"></div></div>
+    <div class="dc"><div class="ct">Genres</div><div class="gb" id="gchart"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-books">
+  <div class="ph"><div><p class="pe">Catalog</p><h1 class="pt">Books</h1></div><button class="bp1" style="width:auto;padding:9px 16px" onclick="openAddBook()">+ Add Book</button></div>
+  <div class="tb">
+    <input class="si fl" type="text" placeholder="Search title, author, ISBN…" oninput="bFilters.q=this.value;rBooks()">
+    <select class="si" onchange="bFilters.g=this.value;rBooks()" id="gf"><option value="">All Genres</option></select>
+    <select class="si" onchange="bFilters.a=this.value;rBooks()">
+      <option value="">All Status</option><option value="av">Available</option><option value="bw">Borrowed</option>
+    </select>
+  </div>
+  <div class="tw"><table><thead><tr><th>Title</th><th>Author</th><th>Genre</th><th>Year</th><th>Status</th><th>Actions</th></tr></thead><tbody id="btb"></tbody></table></div>
+</section>
+
+<section class="view" id="v-members">
+  <div class="ph"><div><p class="pe">People</p><h1 class="pt">Members</h1></div><button class="bp1" style="width:auto;padding:9px 16px" onclick="openAddMember()">+ Add Member</button></div>
+  <div class="tb"><input class="si fl" type="text" placeholder="Search members…" oninput="mQ=this.value;rMembers()"></div>
+  <div class="mg" id="mg"></div>
+</section>
+
+<section class="view" id="v-borrow">
+  <div class="ph"><div><p class="pe">Transactions</p><h1 class="pt">Borrow / Return</h1></div></div>
+  <div class="bp">
+    <div class="bpn">
+      <div class="bpt">Issue a Book</div>
+      <div class="fg"><label>Member</label><select class="fc" id="bMem"></select></div>
+      <div class="fg"><label>Book</label><select class="fc" id="bBook"></select></div>
+      <div class="fg"><label>Due Date</label><input type="date" class="fc" id="bDue"></div>
+      <button class="bp1" onclick="issueBook()">Issue Book</button>
+    </div>
+    <div class="bpn">
+      <div class="bpt">Return a Book</div>
+      <div class="fg"><label>Active Borrow</label><select class="fc" id="rBorrow"></select></div>
+      <button class="bp2" onclick="returnBook()">Mark as Returned</button>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+        <div class="ct" style="margin-bottom:12px">Active Borrows</div>
+        <div class="tw"><table><thead><tr><th>Member</th><th>Book</th><th>Due</th><th>Status</th></tr></thead><tbody id="abtb"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-overdue">
+  <div class="ph"><div><p class="pe">Alerts</p><h1 class="pt">Overdue Books</h1></div></div>
+  <div class="tw"><table><thead><tr><th>Member</th><th>Book</th><th>Due Date</th><th>Days Late</th><th>Fine (₹)</th></tr></thead><tbody id="otb"></tbody></table></div>
+</section>
+
+</main>
+
+<!-- Book Modal -->
+<div class="mo" id="bkMo">
+  <div class="md">
+    <div class="mh"><h2 id="bkT">Add Book</h2><button class="mx" onclick="close1('bkMo')">✕</button></div>
+    <div class="mb">
+      <input type="hidden" id="eid">
+      <div class="fr">
+        <div class="fg"><label>Title *</label><input class="fc" id="fTitle" placeholder="Book title"></div>
+        <div class="fg"><label>Author *</label><input class="fc" id="fAuth" placeholder="Author"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Genre</label><input class="fc" id="fGenre" placeholder="Fiction"></div>
+        <div class="fg"><label>Year</label><input class="fc" type="number" id="fYear" placeholder="2024"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>ISBN</label><input class="fc" id="fISBN" placeholder="978-…"></div>
+        <div class="fg"><label>Copies</label><input class="fc" type="number" id="fCopies" value="1" min="1"></div>
+      </div>
+    </div>
+    <div class="mf"><button class="bgh" onclick="close1('bkMo')">Cancel</button><button class="bp1" style="width:auto" onclick="saveBook()">Save Book</button></div>
+  </div>
+</div>
+
+<!-- Member Modal -->
+<div class="mo" id="mmMo">
+  <div class="md">
+    <div class="mh"><h2 id="mmT">Add Member</h2><button class="mx" onclick="close1('mmMo')">✕</button></div>
+    <div class="mb">
+      <input type="hidden" id="meid">
+      <div class="fr">
+        <div class="fg"><label>Full Name *</label><input class="fc" id="mName" placeholder="Full name"></div>
+        <div class="fg"><label>Email *</label><input class="fc" id="mEmail" placeholder="email@example.com"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Phone</label><input class="fc" id="mPhone" placeholder="+91 xxxxx xxxxx"></div>
+        <div class="fg"><label>Type</label><select class="fc" id="mType"><option>Standard</option><option>Premium</option><option>Student</option><option>Senior</option></select></div>
+      </div>
+    </div>
+    <div class="mf"><button class="bgh" onclick="close1('mmMo')">Cancel</button><button class="bp1" style="width:auto" onclick="saveMember()">Save Member</button></div>
+  </div>
+</div>
+
+<div class="tst" id="tst"></div>
+
+<script>
+const S={
+  get:k=>JSON.parse(localStorage.getItem(k)||'[]'),
+  set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))
+};
+const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+const fmt=d=>d.toISOString().split('T')[0];
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+const today=()=>fmt(new Date());
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function seed(){
+  if(S.get('bks').length)return;
+  const books=[
+    {id:uid(),title:'The Great Gatsby',author:'F. Scott Fitzgerald',genre:'Classic',isbn:'978-0743273565',year:1925,copies:3},
+    {id:uid(),title:'1984',author:'George Orwell',genre:'Dystopian',isbn:'978-0452284234',year:1949,copies:4},
+    {id:uid(),title:'Dune',author:'Frank Herbert',genre:'Sci-Fi',isbn:'978-0441172719',year:1965,copies:2},
+    {id:uid(),title:'The Hobbit',author:'J.R.R. Tolkien',genre:'Fantasy',isbn:'978-0547928227',year:1937,copies:3},
+    {id:uid(),title:'Sapiens',author:'Yuval Noah Harari',genre:'Non-Fiction',isbn:'978-0062316097',year:2011,copies:2},
+    {id:uid(),title:'Atomic Habits',author:'James Clear',genre:'Self-Help',isbn:'978-0735211292',year:2018,copies:4},
+    {id:uid(),title:'Pride and Prejudice',author:'Jane Austen',genre:'Romance',isbn:'978-0141439518',year:1813,copies:2},
+    {id:uid(),title:'Educated',author:'Tara Westover',genre:'Memoir',isbn:'978-0399590504',year:2018,copies:2},
+  ];
+  const members=[
+    {id:uid(),name:'Aanya Sharma',email:'aanya@example.com',phone:'+91 98765 43210',type:'Standard',joined:today()},
+    {id:uid(),name:'Ravi Kulkarni',email:'ravi.k@example.com',phone:'+91 87654 32109',type:'Premium',joined:today()},
+    {id:uid(),name:'Priya Mehta',email:'priya.m@example.com',phone:'+91 76543 21098',type:'Student',joined:today()},
+    {id:uid(),name:'Arjun Nair',email:'arjun.n@example.com',phone:'+91 65432 10987',type:'Standard',joined:today()},
+  ];
+  S.set('bks',books);S.set('mbs',members);
+  const b=S.get('bks'),m=S.get('mbs');
+  const bors=[
+    {id:uid(),mid:m[0].id,bid:b[0].id,issued:fmt(ago(10)),due:fmt(ago(3)),returned:null},
+    {id:uid(),mid:m[1].id,bid:b[2].id,issued:fmt(ago(5)),due:fmt(ago(-7)),returned:null},
+    {id:uid(),mid:m[2].id,bid:b[4].id,issued:fmt(ago(14)),due:fmt(ago(7)),returned:fmt(ago(2))},
+  ];
+  S.set('brs',bors);
+  S.set('act',[
+    {type:'borrow',txt:`${m[0].name} borrowed "${b[0].title}"`,time:ago(10).toISOString()},
+    {type:'borrow',txt:`${m[1].name} borrowed "${b[2].title}"`,time:ago(5).toISOString()},
+    {type:'return',txt:`${m[2].name} returned "${b[4].title}"`,time:ago(2).toISOString()},
+  ]);
+}
+
+function logAct(type,txt){
+  const a=S.get('act');a.unshift({type,txt,time:new Date().toISOString()});S.set('act',a.slice(0,20));
+}
+
+function toast(msg,t=''){
+  const el=document.getElementById('tst');el.textContent=msg;el.className='tst on '+t;
+  setTimeout(()=>el.className='tst',3000);
+}
+
+function timeSince(iso){
+  const s=Math.floor((Date.now()-new Date(iso))/1000);
+  if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+'m ago';
+  if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';
+}
+
+document.querySelectorAll('.ni').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    const v=b.dataset.v;
+    document.getElementById('v-'+v).classList.add('on');
+    renderView(v);
+  });
+});
+
+function renderView(v){
+  if(v==='dash')rDash();
+  if(v==='books')rBooks();
+  if(v==='members')rMembers();
+  if(v==='borrow')rBorrow();
+  if(v==='overdue')rOverdue();
+}
+
+function rDash(){
+  const bks=S.get('bks'),mbs=S.get('mbs'),brs=S.get('brs');
+  const ab=brs.filter(b=>!b.returned);
+  const ov=ab.filter(b=>b.due<today());
+  document.getElementById('s1').textContent=bks.length;
+  document.getElementById('s2').textContent=mbs.length;
+  document.getElementById('s3').textContent=ab.length;
+  document.getElementById('s4').textContent=ov.length;
+  const d=new Date();
+  document.getElementById('hdate').innerHTML=`${d.toLocaleDateString('en-IN',{weekday:'long'})}<br>${d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}`;
+  const acts=S.get('act');
+  document.getElementById('act').innerHTML=acts.length
+    ?acts.slice(0,5).map(a=>`<div class="ai"><div class="ad ${a.type==='return'?'r':a.type==='overdue'?'o':''}"></div><div class="at">${esc(a.txt)}</div><div class="atm">${timeSince(a.time)}</div></div>`).join('')
+    :'<div class="es">No activity yet</div>';
+  const gen={};bks.forEach(b=>{gen[b.genre||'Other']=(gen[b.genre||'Other']||0)+1});
+  const sorted=Object.entries(gen).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const mx=sorted[0]?.[1]||1;
+  const cols=['var(--gold)','var(--teal)','var(--rose)','var(--red)','#7ec8e3','#f0a868'];
+  document.getElementById('gchart').innerHTML=sorted.map(([n,c],i)=>`<div class="gr"><div class="gi"><span class="gn">${esc(n)}</span><span class="gc">${c}</span></div><div class="gt"><div class="gf" style="width:${Math.round(c/mx*100)}%;background:${cols[i]}"></div></div></div>`).join('');
+}
+
+let bFilters={q:'',g:'',a:''};
+function rBooks(){
+  let bks=S.get('bks');const brs=S.get('brs');
+  const abids=new Set(brs.filter(b=>!b.returned).map(b=>b.bid));
+  const gens=[...new Set(bks.map(b=>b.genre).filter(Boolean))].sort();
+  const gf=document.getElementById('gf');
+  const cur=gf.value;
+  gf.innerHTML='<option value="">All Genres</option>'+gens.map(g=>`<option value="${g}"${g===cur?'selected':''}>${g}</option>`).join('');
+  const q=bFilters.q.toLowerCase();
+  if(q)bks=bks.filter(b=>b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q)||(b.isbn||'').includes(q));
+  if(bFilters.g)bks=bks.filter(b=>b.genre===bFilters.g);
+  if(bFilters.a==='av')bks=bks.filter(b=>!abids.has(b.id));
+  if(bFilters.a==='bw')bks=bks.filter(b=>abids.has(b.id));
+  const tb=document.getElementById('btb');
+  tb.innerHTML=bks.length?bks.map(b=>{
+    const isBw=abids.has(b.id);
+    return`<tr><td><strong>${esc(b.title)}</strong></td><td>${esc(b.author)}</td><td><span class="tag">${esc(b.genre||'—')}</span></td><td>${b.year||'—'}</td><td><span class="bdg ${isBw?'bb':'ba'}">${isBw?'Borrowed':'Available'}</span></td><td><div class="ab"><button class="bi" onclick="editBook('${b.id}')" title="Edit">✎</button><button class="bi dx" onclick="delBook('${b.id}')" title="Delete">✕</button></div></td></tr>`;
+  }).join(''):'<tr><td colspan="6"><div class="es">No books found</div></td></tr>';
+}
+
+function openAddBook(){
+  document.getElementById('eid').value='';document.getElementById('bkT').textContent='Add Book';
+  ['fTitle','fAuth','fGenre','fYear','fISBN'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fCopies').value=1;open1('bkMo');
+}
+function editBook(id){
+  const b=S.get('bks').find(x=>x.id===id);if(!b)return;
+  document.getElementById('eid').value=id;document.getElementById('bkT').textContent='Edit Book';
+  document.getElementById('fTitle').value=b.title;document.getElementById('fAuth').value=b.author;
+  document.getElementById('fGenre').value=b.genre||'';document.getElementById('fYear').value=b.year||'';
+  document.getElementById('fISBN').value=b.isbn||'';document.getElementById('fCopies').value=b.copies||1;
+  open1('bkMo');
+}
+function saveBook(){
+  const title=document.getElementById('fTitle').value.trim();
+  const author=document.getElementById('fAuth').value.trim();
+  if(!title||!author){toast('Title and Author required','err');return;}
+  const bks=S.get('bks');const eid=document.getElementById('eid').value;
+  const bk={id:eid||uid(),title,author,genre:document.getElementById('fGenre').value.trim(),year:parseInt(document.getElementById('fYear').value)||null,isbn:document.getElementById('fISBN').value.trim(),copies:parseInt(document.getElementById('fCopies').value)||1};
+  if(eid){const i=bks.findIndex(b=>b.id===eid);if(i>-1)bks[i]=bk;}else{bks.push(bk);logAct('add',`Added "${bk.title}"`);}
+  S.set('bks',bks);close1('bkMo');toast(eid?'Book updated':'Book added','ok');rBooks();
+}
+function delBook(id){
+  if(!confirm('Delete this book?'))return;
+  S.set('bks',S.get('bks').filter(b=>b.id!==id));toast('Deleted');rBooks();
+}
+
+let mQ='';
+function rMembers(){
+  let mbs=S.get('mbs');const brs=S.get('brs');
+  if(mQ)mbs=mbs.filter(m=>m.name.toLowerCase().includes(mQ.toLowerCase())||m.email.toLowerCase().includes(mQ.toLowerCase()));
+  const mg=document.getElementById('mg');
+  if(!mbs.length){mg.innerHTML='<div class="es">No members found</div>';return;}
+  mg.innerHTML=mbs.map(m=>{
+    const cnt=brs.filter(b=>b.mid===m.id&&!b.returned).length;
+    const ini=m.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    return`<div class="mc"><div class="mav">${ini}</div><div class="mn">${esc(m.name)}</div><div class="me">${esc(m.email)}</div><div class="mm"><span class="mt">${m.type}</span>${cnt?`<span class="bdg bb">${cnt} active</span>`:'<span style="font-size:11px;color:var(--dim)">No active borrows</span>'}</div><div class="mact"><button class="bi" onclick="editMember('${m.id}')" title="Edit">✎</button><button class="bi dx" onclick="delMember('${m.id}')" title="Delete">✕</button></div></div>`;
+  }).join('');
+}
+
+function openAddMember(){
+  document.getElementById('meid').value='';document.getElementById('mmT').textContent='Add Member';
+  ['mName','mEmail','mPhone'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('mType').value='Standard';open1('mmMo');
+}
+function editMember(id){
+  const m=S.get('mbs').find(x=>x.id===id);if(!m)return;
+  document.getElementById('meid').value=id;document.getElementById('mmT').textContent='Edit Member';
+  document.getElementById('mName').value=m.name;document.getElementById('mEmail').value=m.email;
+  document.getElementById('mPhone').value=m.phone||'';document.getElementById('mType').value=m.type||'Standard';
+  open1('mmMo');
+}
+function saveMember(){
+  const name=document.getElementById('mName').value.trim();
+  const email=document.getElementById('mEmail').value.trim();
+  if(!name||!email){toast('Name and Email required','err');return;}
+  const mbs=S.get('mbs');const eid=document.getElementById('meid').value;
+  const m={id:eid||uid(),name,email,phone:document.getElementById('mPhone').value.trim(),type:document.getElementById('mType').value,joined:eid?(mbs.find(x=>x.id===eid)?.joined||today()):today()};
+  if(eid){const i=mbs.findIndex(x=>x.id===eid);if(i>-1)mbs[i]=m;}else{mbs.push(m);logAct('add',`New member: ${m.name}`);}
+  S.set('mbs',mbs);close1('mmMo');toast(eid?'Member updated':'Member added','ok');rMembers();
+}
+function delMember(id){
+  if(!confirm('Remove this member?'))return;
+  S.set('mbs',S.get('mbs').filter(m=>m.id!==id));toast('Removed');rMembers();
+}
+
+function rBorrow(){
+  const bks=S.get('bks'),mbs=S.get('mbs'),brs=S.get('brs');
+  const abids=new Set(brs.filter(b=>!b.returned).map(b=>b.bid));
+  const ab=brs.filter(b=>!b.returned);
+  document.getElementById('bMem').innerHTML='<option value="">— Select member —</option>'+mbs.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
+  document.getElementById('bBook').innerHTML='<option value="">— Select book —</option>'+bks.filter(b=>!abids.has(b.id)).map(b=>`<option value="${b.id}">${esc(b.title)}</option>`).join('');
+  const dd=new Date();dd.setDate(dd.getDate()+14);
+  document.getElementById('bDue').value=fmt(dd);
+  document.getElementById('bDue').min=today();
+  document.getElementById('rBorrow').innerHTML='<option value="">— Select borrow —</option>'+ab.map(b=>{
+    const m=mbs.find(x=>x.id===b.mid),bk=bks.find(x=>x.id===b.bid);
+    return`<option value="${b.id}">${esc(m?.name||'?')} → ${esc(bk?.title||'?')}</option>`;
+  }).join('');
+  const now=today();
+  document.getElementById('abtb').innerHTML=ab.length?ab.map(b=>{
+    const m=mbs.find(x=>x.id===b.mid),bk=bks.find(x=>x.id===b.bid);
+    const ov=b.due<now;
+    return`<tr><td>${esc(m?.name||'—')}</td><td>${esc(bk?.title||'—')}</td><td>${b.due}</td><td><span class="bdg ${ov?'bo':'bb'}">${ov?'Overdue':'Active'}</span></td></tr>`;
+  }).join(''):'<tr><td colspan="4" style="text-align:center;color:var(--dim);padding:20px">No active borrows</td></tr>';
+}
+
+function issueBook(){
+  const mid=document.getElementById('bMem').value,bid=document.getElementById('bBook').value,due=document.getElementById('bDue').value;
+  if(!mid||!bid||!due){toast('Fill all fields','err');return;}
+  const mbs=S.get('mbs'),bks=S.get('bks'),brs=S.get('brs');
+  const m=mbs.find(x=>x.id===mid),bk=bks.find(x=>x.id===bid);
+  brs.push({id:uid(),mid,bid,issued:today(),due,returned:null});
+  S.set('brs',brs);logAct('borrow',`${m.name} borrowed "${bk.title}"`);
+  toast(`Issued "${bk.title}" to ${m.name}`,'ok');rBorrow();
+}
+function returnBook(){
+  const rid=document.getElementById('rBorrow').value;
+  if(!rid){toast('Select a borrow','err');return;}
+  const brs=S.get('brs'),i=brs.findIndex(b=>b.id===rid);
+  if(i<0)return;brs[i].returned=today();S.set('brs',brs);
+  const mbs=S.get('mbs'),bks=S.get('bks');
+  const m=mbs.find(x=>x.id===brs[i].mid),bk=bks.find(x=>x.id===brs[i].bid);
+  logAct('return',`${m?.name} returned "${bk?.title}"`);
+  toast(`"${bk?.title}" returned`,'ok');rBorrow();
+}
+
+function rOverdue(){
+  const bks=S.get('bks'),mbs=S.get('mbs'),brs=S.get('brs');
+  const now=today();
+  const ov=brs.filter(b=>!b.returned&&b.due<now);
+  const tb=document.getElementById('otb');
+  if(!ov.length){tb.innerHTML='<tr><td colspan="5"><div class="es">🎉 No overdue books — great job!</div></td></tr>';return;}
+  const diff=(a,b)=>Math.floor((new Date(b)-new Date(a))/86400000);
+  tb.innerHTML=ov.map(b=>{
+    const m=mbs.find(x=>x.id===b.mid),bk=bks.find(x=>x.id===b.bid);
+    const days=diff(b.due,now);const fine=(days*2).toFixed(0);
+    return`<tr><td>${esc(m?.name||'—')}</td><td>${esc(bk?.title||'—')}</td><td>${b.due}</td><td><span class="bdg bo">${days} day${days!==1?'s':''}</span></td><td style="color:var(--red);font-weight:600">₹${fine}</td></tr>`;
+  }).join('');
+}
+
+function open1(id){document.getElementById(id).classList.add('on');}
+function close1(id){document.getElementById(id).classList.remove('on');}
+document.querySelectorAll('.mo').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('on');}));
+
+seed();rDash();
+</script>
